@@ -1,16 +1,265 @@
-# React + Vite
+# 🌍 CropOrbit — Stress-Vision Crop Intelligence
+## 🚀 Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CropOrbit is a satellite-powered crop stress monitoring system that detects early-stage crop stress using multispectral and thermal satellite data.
 
-Currently, two official plugins are available:
+The system integrates:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🌿 Vegetation Health (NDVI)
 
-## React Compiler
+🌊 Moisture Stress (NDWI)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🌡 Thermal Stress (Landsat Infrared)
 
-## Expanding the ESLint configuration
+🧠 Combined Physiological Stress Index
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🗺 Field-level Heatmap Visualization
+
+📊 Comparative Field Analysis
+
+It is designed to support early crop stress detection aligned with SDG 2 – Zero Hunger.
+
+## 🎯 Problem Statement
+
+Traditional vegetation indices like NDVI detect stress only after visible crop degradation (yellowing). By that stage, yield loss may already occur.
+
+CropOrbit addresses this by integrating:
+
+Moisture anomalies
+
+Canopy temperature rise
+
+Vegetation health decline
+
+to detect pre-visual stress signals.
+
+## 🛰 Data Sources
+Sentinel-2 Surface Reflectance (Harmonized)
+
+Dataset:
+
+COPERNICUS/S2_SR_HARMONIZED
+
+Used Bands:
+
+B4 – Red
+
+B8 – Near Infrared (NIR)
+
+B11 – Shortwave Infrared (SWIR)
+
+Resolution:
+
+10 meters
+
+## Landsat 8 Collection 2 (Thermal)
+
+Dataset:
+
+LANDSAT/LC08/C02/T1_L2
+
+Used Band:
+
+ST_B10 – Surface Temperature
+
+Resolution:
+
+30 meters
+
+## 📊 Indices Used
+1️⃣ NDVI (Vegetation Health)
+
+Formula:
+
+NDVI = (NIR - Red) / (NIR + Red)
+
+Measures chlorophyll density and greenness.
+
+2️⃣ NDWI (Moisture Index)
+
+NDWI = (NIR - SWIR) / (NIR + SWIR)
+
+Measures water content inside plant leaves.
+
+3️⃣ Thermal Stress
+
+Derived from Landsat surface temperature band.
+
+Higher canopy temperature indicates water or heat stress.
+
+## 🧠 Combined Stress Index
+
+Weighted integration:
+
+NDVI Stress – 40%
+
+Thermal Stress – 30%
+
+Moisture Stress – 30%
+
+Outputs:
+
+Combined Stress %
+
+Risk Level (Low / Moderate / High)
+
+Stress Cause Classification
+
+## 🗺 Features
+
+Draw custom fields on map
+
+Real-time satellite analysis
+
+Field-level thermal heatmap
+
+NDVI time-series trend (30 days)
+
+Multi-field comparison dashboard
+
+PDF stress report generation
+
+Stress cause classification
+
+## 🏗 Architecture
+Frontend
+
+React
+
+Leaflet
+
+Recharts
+
+Tailwind CSS
+
+Backend
+
+FastAPI
+
+Google Earth Engine
+
+Python
+
+Processing Flow
+
+User draws field polygon
+
+Polygon sent to backend
+
+Earth Engine retrieves satellite data
+
+NDVI, NDWI, Thermal computed
+
+Stress indices calculated
+
+Heatmap tile generated
+
+JSON returned to frontend
+
+Dashboard renders analytics
+
+🔬 Scientific Basis
+
+Healthy vegetation:
+
+Absorbs Red light
+
+Reflects Near Infrared
+
+Water-stressed vegetation:
+
+Shows reduced NDWI
+
+Increased canopy temperature
+
+Thermal rise often precedes visible chlorophyll degradation.
+
+This enables early-stage stress detection.
+
+## ⚙ Installation
+1️⃣ Clone Repository
+git clone https://github.com/RohitMore481/ENIGMA_2.0_TEAM_ABHIMANYU
+cd CropOrbit
+2️⃣ Backend Setup
+
+Create virtual environment:
+
+python -m venv venv
+venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Authenticate Earth Engine:
+
+earthengine authenticate
+
+Run server:
+
+uvicorn main:app --reload
+3️⃣ Frontend Setup
+cd frontend
+npm install
+npm run dev
+
+## 📈 Scalability Notes
+
+Currently:
+
+Synchronous Earth Engine queries
+
+On-demand computation
+
+No caching layer
+
+Future scalability enhancements:
+
+Async job queue
+
+Result caching
+
+Tile precomputation
+
+User authentication
+
+Historical database storage
+
+## 🚧 Limitations
+
+NDVI saturation in dense crops
+
+Multispectral resolution limits biochemical detection
+
+Cloud filtering dependency
+
+Not crop-type specific yet
+
+No ground-truth validation dataset integrated
+
+## 🔮 Future Enhancements
+
+Nutrient deficiency modeling
+
+Crop growth stage detection
+
+Drought severity indexing
+
+Hyperspectral integration (future)
+
+AI-based anomaly detection
+
+Automated irrigation advisory
+
+## 📜 License
+
+MIT License
+
+## 👨‍💻 Author
+
+Rohit More
+Krunal Patre 
+Hitanshu Meshram
+Daksh Nimkar
+
+CropOrbit – Satellite Crop Intelligence System
